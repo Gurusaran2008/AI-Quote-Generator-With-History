@@ -1,0 +1,17 @@
+{% extends "auth_base.html" %}
+
+{% block page_title %}Create account · Quote Generator{% endblock %}
+{% block form_title %}Create your account{% endblock %}
+{% block form_subtitle %}Start building a collection of words worth keeping.{% endblock %}
+{% block auth_form %}
+<form method="post" action="{{ url_for('auth.register') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="form-label" for="register-email">Email</label>
+  <input class="form-control mb-3" id="register-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+  <label class="form-label" for="register-password">Password</label>
+  <input class="form-control mb-3" id="register-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+  <small class="form-text text-white-50 d-block mb-3">Use 8–128 characters.</small>
+  <button class="btn btn-landing-primary auth-submit w-100" type="submit">Create account <i class="bi bi-arrow-right"></i></button>
+</form>
+<p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}

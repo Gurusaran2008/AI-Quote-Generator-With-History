@@ -1,0 +1,16 @@
+{% extends "auth_base.html" %}
+
+{% block page_title %}Log in · Quote Generator{% endblock %}
+{% block form_title %}Welcome back{% endblock %}
+{% block form_subtitle %}Log in to find your next bit of inspiration.{% endblock %}
+{% block auth_form %}
+<form method="post" action="{{ url_for('auth.login') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="form-label" for="login-email">Email</label>
+  <input class="form-control mb-3" id="login-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+  <label class="form-label" for="login-password">Password</label>
+  <input class="form-control mb-3" id="login-password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+  <button class="btn btn-landing-primary auth-submit w-100" type="submit">Log in <i class="bi bi-arrow-right"></i></button>
+</form>
+<p class="auth-switch">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+{% endblock %}
